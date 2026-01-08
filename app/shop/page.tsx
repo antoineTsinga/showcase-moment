@@ -10,8 +10,8 @@ export default function Shop() {
       <section className="pt-32 pb-16 px-6">
         <div className="container mx-auto">
           <header className="mb-16 text-center">
-             <h1 className="font-serif text-4xl md:text-6xl text-soft-white mb-4">The Collection</h1>
-             <p className="text-soft-white/60 tracking-widest uppercase text-sm">Curated for the Visionary</p>
+             <h1 className="font-serif text-4xl md:text-6xl text-soft-white mb-4">La Collection</h1>
+             <p className="text-soft-white/60 tracking-widest uppercase text-sm">Sélectionné pour les Visionnaires</p>
           </header>
           
           <ProductGrid />

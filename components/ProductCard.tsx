@@ -1,36 +1,39 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
-import { ShoppingBag } from "lucide-react";
+import { Plus } from "lucide-react";
 
 interface ProductCardProps {
-  imageSrc: string;
   brand: string;
   name: string;
   price: number;
+  imageSrc: string;
 }
 
-export function ProductCard({ imageSrc, brand, name, price }: ProductCardProps) {
+export function ProductCard({ brand, name, price, imageSrc }: ProductCardProps) {
   return (
-    <div className="group relative bg-white/2 border border-white/5 hover:border-jade/50 transition-all duration-300">
-      <div className="relative aspect-4/3 w-full overflow-hidden">
+    <div className="group cursor-pointer">
+      {/* Image Container */}
+      <div className="relative aspect-3/4 w-full overflow-hidden bg-white/5 mb-4">
         <Image
           src={imageSrc}
-          alt={name}
+          alt={`${brand} - ${name}`}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute bottom-4 right-4 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-            <button className="bg-jade text-soft-white p-3 rounded-full hover:bg-jade-light transition-colors">
-                <ShoppingBag size={18} />
-            </button>
+        
+        {/* Quick Add Overlay (Desktop) / Action Bar (Mobile) */}
+        <div className="absolute inset-x-0 bottom-0 p-4 opacity-100 translate-y-0 lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-300">
+             <button className="w-full bg-soft-white/90 backdrop-blur-md text-rich-black py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-jade hover:text-white transition-colors flex items-center justify-center gap-2">
+                <Plus size={12} /> Ajouter au Panier
+             </button>
         </div>
       </div>
-      
-      <div className="p-6">
-        <p className="text-jade text-xs tracking-widest uppercase mb-2">{brand}</p>
-        <h3 className="font-serif text-xl text-soft-white mb-2">{name}</h3>
-        <p className="text-soft-white/70 font-sans">${price.toFixed(2)}</p>
+      <div className="text-center">
+        <p className="text-jade text-[10px] tracking-[0.2em] uppercase mb-2">{brand}</p>
+        <h3 className="font-serif text-lg text-soft-white mb-2">{name}</h3>
+        <p className="text-soft-white/70 font-sans text-sm">${price.toFixed(2)}</p>
       </div>
     </div>
   );

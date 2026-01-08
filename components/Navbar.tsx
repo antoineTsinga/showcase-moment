@@ -38,20 +38,20 @@ export function Navbar() {
           href="/"
           className="font-serif text-2xl tracking-widest text-soft-white uppercase hover:text-jade transition-colors duration-300"
         >
-          Jade Prestige
+          Moment
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-12">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-sm tracking-widest text-soft-white/80 hover:text-jade transition-colors duration-300 uppercase"
-            >
-              {link.name}
-            </Link>
-          ))}
+        <div className="hidden md:flex items-center gap-12">
+          <Link href="/shop" className="text-xs font-bold tracking-widest uppercase hover:text-jade transition-colors">
+            Boutique
+          </Link>
+          <Link href="#" className="text-xs font-bold tracking-widest uppercase hover:text-jade transition-colors">
+            À Propos
+          </Link>
+          <Link href="#" className="text-xs font-bold tracking-widest uppercase hover:text-jade transition-colors">
+            Journal
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}

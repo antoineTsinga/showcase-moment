@@ -13,8 +13,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Jade Prestige Eyewear",
-  description: "Exclusive eyewear collection for the discerning.",
+  title: "Moment | L'Art de la Vision",
+  description: "Sélection de lunettes de luxe pour les visionnaires.",
 };
 
 export default function RootLayout({

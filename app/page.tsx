@@ -1,7 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VideoSection } from "@/components/VideoSection";
-import { ModelOverlay } from "@/components/ModelOverlay";
+import { ArtisticShowcase } from "@/components/ArtisticShowcase";
+import { PrescriptionSection } from "@/components/PrescriptionSection";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -14,49 +15,42 @@ export default function Home() {
       <VideoSection videoSrc="/assets/video-bg.mov" overlayOpacity={0.4}>
         <div className="text-center px-4">
              <h1 className="font-serif text-5xl md:text-8xl lg:text-9xl text-soft-white mb-6 tracking-widest uppercase animate-fade-in-up">
-              Jade <span className="text-jade block md:inline">Prestige</span>
+              Moment
             </h1>
             <p className="text-sm md:text-lg tracking-[0.3em] text-soft-white/80 uppercase mb-12 animate-fade-in-up delay-200">
-              The Art of Vision
+              L&apos;Art de la Vision
             </p>
             <Link 
                 href="/shop" 
-                className="inline-flex items-center gap-2 border border-soft-white/30 px-12 py-4 text-xs font-bold tracking-widest hover:bg-jade hover:border-jade transition-all duration-300 uppercase animate-fade-in-up delay-500"
+                className="group inline-flex items-center gap-2 border border-soft-white/30 px-12 py-4 text-xs font-bold tracking-widest hover:bg-jade hover:border-jade transition-all duration-300 uppercase animate-fade-in-up delay-500"
             >
-                Shop Collection <ArrowRight size={16} />
+                Voir la Collection <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
         </div>
       </VideoSection>
 
-      {/* Model Section 1 */}
-      <section className="relative h-screen w-full overflow-hidden bg-rich-black flex items-center justify-center">
-         <ModelOverlay imageSrc="/assets/model-real-1.jpg" alt="Jade Prestige Eyewear Model" position="left" />
-         <div className="absolute right-10 md:right-32 top-1/2 transform -translate-y-1/2 text-right max-w-md z-20">
-            <h2 className="font-serif text-4xl md:text-6xl text-soft-white mb-4">Midnight Series</h2>
-            <p className="text-sm tracking-widest text-soft-white/80 uppercase mb-8">Unapologetic Elegance</p>
-            <Link 
-                href="/shop" 
-                className="inline-block border-b border-jade pb-1 text-xs font-bold tracking-widest uppercase hover:text-jade transition-colors"
-            >
-                Discover the Look
-            </Link>
-         </div>
-      </section>
+      {/* Artistic Showcase 1: Midnight Series */}
+      <ArtisticShowcase
+        imageSrc="/assets/model-real-1.jpg"
+        title="Série Minuit"
+        subtitle="Élégance Sans Compromis"
+        ctaLink="/shop"
+        ctaText="Découvrir le Look"
+        align="left"
+      />
 
-      {/* Model Section 2 */}
-       <section className="relative h-screen w-full overflow-hidden bg-rich-black flex items-center justify-center">
-         <ModelOverlay imageSrc="/assets/model-real-2.jpg" alt="Jade Prestige Eyewear Model" position="right" />
-          <div className="absolute left-10 md:left-32 top-1/2 transform -translate-y-1/2 text-left max-w-md z-20">
-            <h2 className="font-serif text-4xl md:text-6xl text-soft-white mb-4">Heritage</h2>
-            <p className="text-sm tracking-widest text-soft-white/80 uppercase mb-8">Timeless Italian Craftsmanship</p>
-             <Link 
-                href="/shop" 
-                 className="inline-block border-b border-jade pb-1 text-xs font-bold tracking-widest uppercase hover:text-jade transition-colors"
-            >
-                View Details
-            </Link>
-         </div>
-      </section>
+       {/* Prescription Services */}
+       <PrescriptionSection />
+
+      {/* Artistic Showcase 2: Heritage */}
+      <ArtisticShowcase
+        imageSrc="/assets/model-real-2.jpg"
+        title="Héritage"
+        subtitle="Savoir-faire Intemporel"
+        ctaLink="/shop"
+        ctaText="Voir les Détails"
+        align="right"
+      />
 
       <Footer />
     </main>
